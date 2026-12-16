@@ -1,0 +1,81 @@
+package models;
+
+import java.util.ArrayList;
+
+public class Wardrobe {
+    private ArrayList<ClothingItem> clothes;
+
+    public Wardrobe() {
+        clothes = new ArrayList<>();
+    }
+
+    public void addClothingItem(ClothingItem item){
+        clothes.add(item);
+        System.out.println("Clothing item added successfully");
+    }
+
+    public void viewWardrobe() {
+        if (clothes.isEmpty()) {
+            System.out.println("Your wardrobe is empty");
+            return;
+        }
+        for (int i = 0; i < clothes.size(); i++) {
+            clothes.get(i).displayDetails();
+            System.out.println("----------------------");
+        }
+    }
+
+    public ClothingItem findClothingItem(int id){
+        for (int i = 0; i < clothes.size(); i++) {
+            if(clothes.get(i).getId() == id) {
+                return clothes.get(i);
+            }
+        }
+        return null;
+    }
+
+    public void removeClothingItem(int id){
+        ClothingItem item = findClothingItem(id);
+
+        if (item != null) {
+            clothes.remove(item);
+            System.out.println("Item removed successfully!");
+        }
+        else{
+            System.out.println("Item not found!");
+        }
+    }
+
+    public void filterByCategory(String category){
+        boolean found = false;
+
+        for(int i = 0; i < clothes.size(); i++){
+            if (clothes.get(i).getCategory().equalsIgnoreCase(category)){
+                clothes.get(i).displayDetails();
+                System.out.println("----------------------");
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No items found in this category");
+        }
+    }
+
+    public void updateClothingItem(int id, String name, String size, String color, String season){
+        ClothingItem item = findClothingItem(id);
+
+        if (item != null){
+            item.setName(name);
+            item.setSize(size);
+            item.setColor(color);
+            item.setSeason(season);
+
+            System.out.println("Item updated successfully!");
+        }
+        else {
+            System.out.println("Item not found!");
+        }
+    }
+}
