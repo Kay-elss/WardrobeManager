@@ -56,57 +56,69 @@ public class Main {
                     System.out.println("Goodbye!");
                     break;
 
+
                 case 1:
-                    int categoryChoice = 0;
+                    System.out.print("How many clothing items would you like to add? ");
+                    int numberOfItems = readInt(scanner);
 
-                    while (categoryChoice < 1 || categoryChoice > 3){
-                        System.out.println("Choose clothing category:");
-                        System.out.println("1. Top Wear");
-                        System.out.println("2. Bottom Wear");
-                        System.out.println("3. Shoes");
-
-                        System.out.print("Enter category: ");
-                        categoryChoice = readInt(scanner);
-
-                        if (categoryChoice < 1 || categoryChoice > 3) {
-                            System.out.println("Invalid category! Please choose 1, 2 or 3.");
-                        }
-                    }
-
-
-                    System.out.print("Enter clothing name: ");
-                    String name = scanner.nextLine();
-
-                    System.out.print("Enter size: ");
-                    String size = scanner.nextLine();
-
-                    System.out.print("Enter colour: ");
-                    String color = scanner.nextLine();
-
-                    System.out.print("Enter season: ");
-                    String season = scanner.nextLine();
-
-                    System.out.print("Enter specific type: (e.g, blouse, boots, short,sneakers) ");
-                    String type = scanner.nextLine();
-
-                    ClothingItem item = null;
-
-                    if (categoryChoice == 1){
-                        item = new TopWear(nextClothingId, name, size, color, season, type);
-                    } else if (categoryChoice == 2) {
-                        item = new BottomWear(nextClothingId, name, size, color, season, type);
-                    } else if (categoryChoice == 3) {
-                        item = new Shoes(nextClothingId, name, size, color, season, type);
-                    }
-                    else {
-                        System.out.println("Invalid category!");
+                    if (numberOfItems <= 0) {
+                        System.out.println("Please enter a number greater than 0.");
                         break;
                     }
-                    wardrobe.addClothingItem(item);
-                    nextClothingId++;
+
+                    for (int i = 1; i <= numberOfItems; i++) {
+
+                        System.out.println("\nAdding clothing item " + i + " of " + numberOfItems);
+
+                        int categoryChoice = 0;
+
+                        while (categoryChoice < 1 || categoryChoice > 3) {
+                            System.out.println("Choose clothing category:");
+                            System.out.println("1. Top Wear");
+                            System.out.println("2. Bottom Wear");
+                            System.out.println("3. Shoes");
+
+                            System.out.print("Enter category: ");
+                            categoryChoice = readInt(scanner);
+
+                            if (categoryChoice < 1 || categoryChoice > 3) {
+                                System.out.println("Invalid category! Please choose 1, 2 or 3.");
+                            }
+                        }
+
+                        System.out.print("Enter clothing name: ");
+                        String name = scanner.nextLine();
+
+                        System.out.print("Enter size: ");
+                        String size = scanner.nextLine();
+
+                        System.out.print("Enter colour: ");
+                        String color = scanner.nextLine();
+
+                        System.out.print("Enter season: ");
+                        String season = scanner.nextLine();
+
+                        System.out.print("Enter specific type (e.g. blouse, boots, shorts, sneakers): ");
+                        String type = scanner.nextLine();
+
+                        ClothingItem item = null;
+
+                        if (categoryChoice == 1) {
+                            item = new TopWear(nextClothingId, name, size, color, season, type);
+                        } else if (categoryChoice == 2) {
+                            item = new BottomWear(nextClothingId, name, size, color, season, type);
+                        } else if (categoryChoice == 3) {
+                            item = new Shoes(nextClothingId, name, size, color, season, type);
+                        }
+
+                        wardrobe.addClothingItem(item);
+                        nextClothingId++;
+                    }
 
                     StorageManager.saveWardrobe(wardrobe);
+                    System.out.println("Finished adding clothing items!");
                     break;
+
 
                 case 2:
                     wardrobe.viewWardrobe();
@@ -208,7 +220,7 @@ public class Main {
                     }
                     break;
 
-                case 7:
+                case 7: {
                     System.out.println("\n--- CREATE OUTFIT ---");
 
                     wardrobe.viewWardrobe();
@@ -217,7 +229,7 @@ public class Main {
                     String outfitName = scanner.nextLine();
 
                     System.out.print("How many clothing items do you want in this outfit? ");
-                    int numberOfItems = readInt(scanner);
+                    numberOfItems = readInt(scanner);
 
 
                     if (numberOfItems <= 0) {
@@ -255,7 +267,7 @@ public class Main {
                     }
 
                     break;
-
+                }
                 case 8:
                     System.out.println("\n--- SAVED OUTFITS ---");
                     outfitManager.viewOutfits();
