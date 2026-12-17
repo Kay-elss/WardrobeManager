@@ -13,6 +13,8 @@ public class Main {
         Wardrobe wardrobe = new Wardrobe();
         OutfitManager outfitManager = new OutfitManager();
 
+        int nextClothingId = 1;
+
         boolean running = true;
 
         while (running) {
@@ -33,6 +35,7 @@ public class Main {
             System.out.println("\nChoose an option: ");
 
             int choice = scanner.nextInt();
+            scanner.nextLine();
 
             switch (choice) {
                 case 0:
@@ -41,7 +44,53 @@ public class Main {
                     break;
 
                 case 1:
-                    System.out.println("Add item selected");
+                    int categoryChoice = 0;
+
+                    while (categoryChoice < 1 || categoryChoice > 3){
+                        System.out.println("Choose clothing category:");
+                        System.out.println("1. Top Wear");
+                        System.out.println("2. Bottom Wear");
+                        System.out.println("3. Shoes");
+
+                        System.out.print("Enter category: ");
+                        categoryChoice = scanner.nextInt();
+                        scanner.nextLine();
+                        if (categoryChoice < 1 || categoryChoice > 3) {
+                            System.out.println("Invalid category! Please choose 1, 2 or 3.");
+                        }
+                    }
+
+
+                    System.out.print("Enter clothing name: ");
+                    String name = scanner.nextLine();
+
+                    System.out.print("Enter size: ");
+                    String size = scanner.nextLine();
+
+                    System.out.print("Enter colour: ");
+                    String color = scanner.nextLine();
+
+                    System.out.print("Enter season: ");
+                    String season = scanner.nextLine();
+
+                    System.out.print("Enter specific type: (e.g, blouse, boots, short,sneakers) ");
+                    String type = scanner.nextLine();
+
+                    ClothingItem item = null;
+
+                    if (categoryChoice == 1){
+                        item = new TopWear(nextClothingId, name, size, color, season, type);
+                    } else if (categoryChoice == 2) {
+                        item = new BottomWear(nextClothingId, name, size, color, season, type);
+                    } else if (categoryChoice == 3) {
+                        item = new Shoes(nextClothingId, name, size, color, season, type);
+                    }
+                    else {
+                        System.out.println("Invalid category!");
+                        break;
+                    }
+                    wardrobe.addClothingItem(item);
+                    nextClothingId++;
                     break;
 
                 case 2:
@@ -83,20 +132,10 @@ public class Main {
                 default:
                     System.out.println("Invalid option. Try again.");
 
-
             }
-
         }
 
-
-
         scanner.close();
-
-
-
-
-        
-
 
     }
 }
