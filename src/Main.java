@@ -1,6 +1,7 @@
 import models.*;
 import java.util.Scanner;
 
+
 public class Main {
 
     public static void main(String[] args) {
@@ -32,8 +33,11 @@ public class Main {
 
             System.out.println("\nChoose an option: ");
 
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+
+            int choice = readInt(scanner);
+
+
+
 
             switch (choice) {
                 case 0:
@@ -51,8 +55,8 @@ public class Main {
                         System.out.println("3. Shoes");
 
                         System.out.print("Enter category: ");
-                        categoryChoice = scanner.nextInt();
-                        scanner.nextLine();
+                        categoryChoice = readInt(scanner);
+
                         if (categoryChoice < 1 || categoryChoice > 3) {
                             System.out.println("Invalid category! Please choose 1, 2 or 3.");
                         }
@@ -111,8 +115,8 @@ public class Main {
                     wardrobe.viewWardrobe();
 
                     System.out.print("Enter clothing item ID to update: ");
-                    int updateId = scanner.nextInt();
-                    scanner.nextLine();
+                    int updateId = readInt(scanner);
+
 
                     System.out.print("Enter new name: ");
                     String newName = scanner.nextLine();
@@ -137,8 +141,8 @@ public class Main {
                     wardrobe.viewWardrobe();
 
                     System.out.print("Enter clothing item ID to remove: ");
-                    int removeId = scanner.nextInt();
-                    scanner.nextLine();
+                    int removeId = readInt(scanner);
+
                     wardrobe.removeClothingItem(removeId);
                     break;
 
@@ -150,8 +154,8 @@ public class Main {
                     System.out.println("3. Shoes");
 
                     System.out.print("Choose category: ");
-                    int filterChoice = scanner.nextInt();
-                    scanner.nextLine();
+                    int filterChoice = readInt(scanner);
+
 
                     switch (filterChoice) {
                         case 1:
@@ -180,8 +184,8 @@ public class Main {
                     String outfitName = scanner.nextLine();
 
                     System.out.print("How many clothing items do you want in this outfit? ");
-                    int numberOfItems = scanner.nextInt();
-                    scanner.nextLine();
+                    int numberOfItems = readInt(scanner);
+
 
                     if (numberOfItems <= 0) {
                         System.out.println("An outfit must contain at least one item.");
@@ -195,8 +199,8 @@ public class Main {
                     for (int i = 0; i < numberOfItems; i++) {
 
                         System.out.print("Enter clothing item ID: ");
-                        int itemId = scanner.nextInt();
-                        scanner.nextLine();
+                        int itemId = readInt(scanner);
+
 
                         ClothingItem selectedItem = wardrobe.findClothingItem(itemId);
 
@@ -228,8 +232,8 @@ public class Main {
                     outfitManager.viewOutfits();
 
                     System.out.print("Enter outfit ID: ");
-                    int outfitId = scanner.nextInt();
-                    scanner.nextLine();
+                    int outfitId = readInt(scanner);
+
 
                     System.out.print("Enter new outfit name: ");
                     String newOutfitName = scanner.nextLine();
@@ -244,8 +248,8 @@ public class Main {
                     outfitManager.viewOutfits();
 
                     System.out.print("Enter outfit ID to remove: ");
-                    int outfitId = scanner.nextInt();
-                    scanner.nextLine();
+                    int outfitId = readInt(scanner);
+
 
                     outfitManager.removeOutfit(outfitId);
                     break;
@@ -258,6 +262,18 @@ public class Main {
         }
 
         scanner.close();
+    }
 
+    private static int readInt(Scanner scanner) {
+
+        while (!scanner.hasNextInt()) {
+            System.out.print("Invalid input! Please enter a number: ");
+            scanner.next();
+        }
+
+        int number = scanner.nextInt();
+        scanner.nextLine();
+
+        return number;
     }
 }
