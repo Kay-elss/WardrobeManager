@@ -10,6 +10,10 @@ public class Wardrobe {
     }
 
     public void addClothingItem(ClothingItem item){
+        if (item == null){
+            System.out.println("Cannot add an empty item");
+            return;
+        }
         clothes.add(item);
         System.out.println("Clothing item added successfully");
     }

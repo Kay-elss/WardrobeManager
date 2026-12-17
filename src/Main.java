@@ -9,25 +9,41 @@ public class Main {
         System.out.println("Welcome to your Wardrobe Manager");
         System.out.println("--------------------------------");
 
-        Wardrobe mywardrobe = new Wardrobe();
-        ClothingItem top = new TopWear(1, "Nike shirt", "M", "White", "Summer", "T-shirt");
-
+        // Create clothing objects
+        ClothingItem top = new TopWear(
+                1, "White Nike T-shirt", "M",
+                "White", "Summer", "T-shirt"
+        );
 
         ClothingItem bottom = new BottomWear(
-                2, "Jeans", "M",
+                2, "Blue Jeans", "M",
                 "Blue", "All Seasons", "Jeans"
         );
 
         ClothingItem shoes = new Shoes(
-                3, "Nike Air Force", "39",
-                "Black", "All Seasons", "Sneakers"
+                3, "White Sneakers", "39",
+                "White", "Summer", "Sneakers"
         );
 
-        mywardrobe.addClothingItem(top);
-        mywardrobe.addClothingItem(bottom);
-        mywardrobe.addClothingItem(shoes);
+        // Create an outfit
+        Outfit summerOutfit = new Outfit(1, "Summer Casual");
 
-        mywardrobe.viewWardrobe();
+        // Add clothing to outfit
+        summerOutfit.addItem(top);
+        summerOutfit.addItem(bottom);
+        summerOutfit.addItem(shoes);
+
+        // Display outfit
+        System.out.println("\nMY OUTFIT");
+        summerOutfit.displayOutfit();
+
+        // Remove jeans
+        System.out.println("\nREMOVING JEANS");
+        summerOutfit.removeItem(2);
+
+        // Display updated outfit
+        System.out.println("\nUPDATED OUTFIT");
+        summerOutfit.displayOutfit();
         
 
 
