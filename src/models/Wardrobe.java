@@ -10,6 +10,11 @@ public class Wardrobe {
         clothes = new ArrayList<>();
     }
 
+    //gives access to the list
+    public ArrayList<ClothingItem> getClothes() {
+        return clothes;
+    }
+
     public void addClothingItem(ClothingItem item){
         if (item == null){
             System.out.println("Cannot add an empty item");
@@ -111,5 +116,18 @@ public class Wardrobe {
         else {
             System.out.println("Item not found!");
         }
+    }
+
+    //calculates the next clothing ID automatically
+    public int getNextClothingId() {
+        int highestId = 0;
+
+        for (int i = 0; i < clothes.size(); i++) {
+            if (clothes.get(i).getId() > highestId) {
+                highestId = clothes.get(i).getId();
+            }
+        }
+
+        return highestId + 1;
     }
 }

@@ -26,6 +26,10 @@ public class Outfit {
         System.out.println("Item added to outfit successfully!");
     }
 
+    public ArrayList<ClothingItem> getItems() {
+        return items;
+    }
+
 
     public void displayOutfit() {
 

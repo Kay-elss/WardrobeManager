@@ -11,6 +11,13 @@ public class Main {
         Wardrobe wardrobe = new Wardrobe();
         OutfitManager outfitManager = new OutfitManager();
 
+        // Load previously saved clothing
+        StorageManager.loadWardrobe(wardrobe);
+
+        // Load outfits after clothing has been loaded
+        StorageManager.loadOutfits(outfitManager, wardrobe);
+
+
         int nextClothingId = 1;
         int nextOutfitId = 1;
 
@@ -41,6 +48,10 @@ public class Main {
 
             switch (choice) {
                 case 0:
+                    StorageManager.saveWardrobe(wardrobe);
+                    StorageManager.saveOutfits(outfitManager);
+
+
                     running = false;
                     System.out.println("Goodbye!");
                     break;

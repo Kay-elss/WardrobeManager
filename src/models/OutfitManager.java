@@ -71,4 +71,22 @@ public class OutfitManager {
             System.out.println("Outfit not found!");
         }
     }
+
+    // Allows StorageManager to access saved outfits
+    public ArrayList<Outfit> getOutfits() {
+        return outfits;
+    }
+
+    // Finds the next available outfit ID
+    public int getNextOutfitId() {
+        int highestId = 0;
+
+        for (int i = 0; i < outfits.size(); i++) {
+            if (outfits.get(i).getId() > highestId) {
+                highestId = outfits.get(i).getId();
+            }
+        }
+
+        return highestId + 1;
+    }
 }
