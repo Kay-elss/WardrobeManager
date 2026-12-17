@@ -1,5 +1,6 @@
 
 
+
 package models;
 
 import java.io.*;
@@ -194,7 +195,7 @@ public class StorageManager {
                 try {
                     String[] data = line.split("\\|", -1);
 
-                    if (data.length != 3 || data[2].isEmpty()) {
+                    if (data.length != 3) {
                         System.out.println("Skipping invalid outfit record.");
                         continue;
                     }
@@ -204,35 +205,31 @@ public class StorageManager {
 
                     Outfit outfit = new Outfit(outfitId, outfitName);
 
-                    String[] itemIds = data[2].split(",");
+                    // Load clothing items belonging to this outfit
+                    if (!data[2].isEmpty()) {
 
-                    int addedItems = 0;
+                        String[] itemIds = data[2].split(",");
 
-                    for (int i = 0; i < itemIds.length; i++) {
+                        for (int i = 0; i < itemIds.length; i++) {
 
-                        int clothingId = Integer.parseInt(itemIds[i]);
+                            int clothingId = Integer.parseInt(itemIds[i]);
 
-                        ClothingItem item =
-                                wardrobe.findClothingItem(clothingId);
+                            ClothingItem item =
+                                    wardrobe.findClothingItem(clothingId);
 
-                        if (item != null) {
-                            outfit.addItem(item);
-                            addedItems++;
-                        } else {
-                            System.out.println(
-                                    "Clothing item " + clothingId +
-                                            " was not found for outfit " + outfitName
-                            );
+                            if (item != null) {
+                                outfit.addItem(item);
+                            } else {
+                                System.out.println(
+                                        "Clothing item " + clothingId +
+                                                " was not found for outfit " + outfitName
+                                );
+                            }
                         }
                     }
 
-                    if (addedItems > 0) {
-                        outfitManager.addOutfit(outfit);
-                    } else {
-                        System.out.println(
-                                "Skipping outfit because it has no valid clothing items."
-                        );
-                    }
+                    // Add the outfit even if it has no clothing items
+                    outfitManager.addOutfit(outfit);
 
                 } catch (NumberFormatException e) {
                     System.out.println("Invalid outfit record. Skipping it.");

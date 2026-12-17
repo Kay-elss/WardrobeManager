@@ -60,18 +60,14 @@ public class Outfit {
     }
 
 
-    public void removeItem(int itemId) {
-
+    public boolean removeItem(int itemId) {
         for (int i = 0; i < items.size(); i++) {
-
             if (items.get(i).getId() == itemId) {
                 items.remove(i);
-                System.out.println("Item removed from outfit successfully!");
-                return;
+                return true;
             }
         }
-
-        System.out.println("Item not found in this outfit!");
+        return false;
     }
 
 

@@ -18,8 +18,8 @@ public class Main {
         StorageManager.loadOutfits(outfitManager, wardrobe);
 
 
-        int nextClothingId = 1;
-        int nextOutfitId = 1;
+        int nextClothingId = wardrobe.getNextClothingId();
+        int nextOutfitId = outfitManager.getNextOutfitId();
 
         boolean running = true;
 
@@ -104,6 +104,8 @@ public class Main {
                     }
                     wardrobe.addClothingItem(item);
                     nextClothingId++;
+
+                    StorageManager.saveWardrobe(wardrobe);
                     break;
 
                 case 2:
@@ -144,6 +146,7 @@ public class Main {
                     wardrobe.updateClothingItem(
                             updateId, newName, newSize, newColor, newSeason
                     );
+                    StorageManager.saveWardrobe(wardrobe);
                     break;
 
                 case 5:
@@ -154,7 +157,26 @@ public class Main {
                     System.out.print("Enter clothing item ID to remove: ");
                     int removeId = readInt(scanner);
 
-                    wardrobe.removeClothingItem(removeId);
+                    ClothingItem itemToRemove = wardrobe.findClothingItem(removeId);
+
+                    if (itemToRemove == null) {
+                        System.out.println("Item not found!");
+                    } else {
+                        int removedFromOutfits =
+                                outfitManager.removeClothingItemFromOutfits(removeId);
+
+                        wardrobe.removeClothingItem(removeId);
+
+                        if (removedFromOutfits > 0) {
+                            System.out.println(
+                                    "The item was also removed from " +
+                                            removedFromOutfits + " outfit(s)."
+                            );
+                        }
+
+                        StorageManager.saveWardrobe(wardrobe);
+                        StorageManager.saveOutfits(outfitManager);
+                    }
                     break;
 
                 case 6:
@@ -226,6 +248,8 @@ public class Main {
                     if (addedItems > 0) {
                         outfitManager.addOutfit(newOutfit);
                         nextOutfitId++;
+
+                        StorageManager.saveOutfits(outfitManager);
                     } else {
                         System.out.println("Outfit was not saved because no valid items were added.");
                     }
@@ -250,6 +274,7 @@ public class Main {
                     String newOutfitName = scanner.nextLine();
 
                     outfitManager.updateOutfitName(outfitId, newOutfitName);
+                    StorageManager.saveOutfits(outfitManager);
                     break;
                 }
 
@@ -263,6 +288,7 @@ public class Main {
 
 
                     outfitManager.removeOutfit(outfitId);
+                    StorageManager.saveOutfits(outfitManager);
                     break;
                 }
 

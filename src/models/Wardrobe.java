@@ -20,6 +20,10 @@ public class Wardrobe {
             System.out.println("Cannot add an empty item");
             return;
         }
+        if (findClothingItem(item.getId()) != null) {
+            System.out.println("An item with this ID already exists!");
+            return;
+        }
         clothes.add(item);
         System.out.println("Clothing item added successfully");
     }

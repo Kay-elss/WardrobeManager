@@ -89,4 +89,18 @@ public class OutfitManager {
 
         return highestId + 1;
     }
+
+    public int removeClothingItemFromOutfits(int itemId) {
+        int removedCount = 0;
+
+        for (int i = 0; i < outfits.size(); i++) {
+            boolean removed = outfits.get(i).removeItem(itemId);
+
+            if (removed) {
+                removedCount++;
+            }
+        }
+
+        return removedCount;
+    }
 }
