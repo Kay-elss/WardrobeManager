@@ -2,6 +2,7 @@ package models;
 
 import java.util.ArrayList;
 
+//Stores ClothingItem objects
 public class Wardrobe {
     private ArrayList<ClothingItem> clothes;
 
