@@ -1,7 +1,4 @@
 import models.*;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -14,6 +11,7 @@ public class Main {
         OutfitManager outfitManager = new OutfitManager();
 
         int nextClothingId = 1;
+        int nextOutfitId = 1;
 
         boolean running = true;
 
@@ -94,40 +92,164 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("View wardrobe");
+                    wardrobe.viewWardrobe();
                     break;
 
                 case 3:
-                    System.out.println("Search item selected");
+                    System.out.println("\n--- SEARCH CLOTHING ITEM ---");
+
+                    System.out.print("Enter clothing name to search: ");
+                    String searchName = scanner.nextLine();
+
+                    wardrobe.searchClothingByName(searchName);
+
                     break;
 
                 case 4:
-                    System.out.println("Update item selected");
+                    System.out.println("\n--- UPDATE CLOTHING ITEM ---");
+
+                    wardrobe.viewWardrobe();
+
+                    System.out.print("Enter clothing item ID to update: ");
+                    int updateId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Enter new name: ");
+                    String newName = scanner.nextLine();
+
+                    System.out.print("Enter new size: ");
+                    String newSize = scanner.nextLine();
+
+                    System.out.print("Enter new colour: ");
+                    String newColor = scanner.nextLine();
+
+                    System.out.print("Enter new season: ");
+                    String newSeason = scanner.nextLine();
+
+                    wardrobe.updateClothingItem(
+                            updateId, newName, newSize, newColor, newSeason
+                    );
                     break;
 
                 case 5:
-                    System.out.println("Remove item selected");
+                    System.out.println("\n--- REMOVE CLOTHING ITEM ---");
+
+                    wardrobe.viewWardrobe();
+
+                    System.out.print("Enter clothing item ID to remove: ");
+                    int removeId = scanner.nextInt();
+                    scanner.nextLine();
+                    wardrobe.removeClothingItem(removeId);
                     break;
 
                 case 6:
-                    System.out.println("Filter clothing item selected");
+                    System.out.println("\n--- FILTER BY CATEGORY ---");
+
+                    System.out.println("1. Top Wear");
+                    System.out.println("2. Bottom Wear");
+                    System.out.println("3. Shoes");
+
+                    System.out.print("Choose category: ");
+                    int filterChoice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    switch (filterChoice) {
+                        case 1:
+                            wardrobe.filterByCategory("Top");
+                            break;
+
+                        case 2:
+                            wardrobe.filterByCategory("Bottom");
+                            break;
+
+                        case 3:
+                            wardrobe.filterByCategory("Shoes");
+                            break;
+
+                        default:
+                            System.out.println("Invalid category!");
+                    }
                     break;
 
                 case 7:
-                    System.out.println("Create outfit selected");
+                    System.out.println("\n--- CREATE OUTFIT ---");
+
+                    wardrobe.viewWardrobe();
+
+                    System.out.print("Enter outfit name: ");
+                    String outfitName = scanner.nextLine();
+
+                    System.out.print("How many clothing items do you want in this outfit? ");
+                    int numberOfItems = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (numberOfItems <= 0) {
+                        System.out.println("An outfit must contain at least one item.");
+                        break;
+                    }
+
+                    Outfit newOutfit = new Outfit(nextOutfitId, outfitName);
+
+                    int addedItems = 0;
+
+                    for (int i = 0; i < numberOfItems; i++) {
+
+                        System.out.print("Enter clothing item ID: ");
+                        int itemId = scanner.nextInt();
+                        scanner.nextLine();
+
+                        ClothingItem selectedItem = wardrobe.findClothingItem(itemId);
+
+                        if (selectedItem != null) {
+                            newOutfit.addItem(selectedItem);
+                            addedItems++;
+                        } else {
+                            System.out.println("Clothing item not found. Skipping this item.");
+                        }
+                    }
+
+                    if (addedItems > 0) {
+                        outfitManager.addOutfit(newOutfit);
+                        nextOutfitId++;
+                    } else {
+                        System.out.println("Outfit was not saved because no valid items were added.");
+                    }
+
                     break;
 
                 case 8:
-                    System.out.println("View outfits");
+                    System.out.println("\n--- SAVED OUTFITS ---");
+                    outfitManager.viewOutfits();
                     break;
 
-                case 9:
-                    System.out.println("Update outfit name selected");
-                    break;
+                case 9: {
+                    System.out.println("\n--- UPDATE OUTFIT NAME ---");
 
-                case 10:
-                    System.out.println("Remove outfit selected");
+                    outfitManager.viewOutfits();
+
+                    System.out.print("Enter outfit ID: ");
+                    int outfitId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.print("Enter new outfit name: ");
+                    String newOutfitName = scanner.nextLine();
+
+                    outfitManager.updateOutfitName(outfitId, newOutfitName);
                     break;
+                }
+
+                case 10: {
+                    System.out.println("\n--- REMOVE OUTFIT ---");
+
+                    outfitManager.viewOutfits();
+
+                    System.out.print("Enter outfit ID to remove: ");
+                    int outfitId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    outfitManager.removeOutfit(outfitId);
+                    break;
+                }
 
                 default:
                     System.out.println("Invalid option. Try again.");

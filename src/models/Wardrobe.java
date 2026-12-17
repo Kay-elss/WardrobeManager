@@ -68,6 +68,35 @@ public class Wardrobe {
         }
     }
 
+
+    public void searchClothingByName(String searchName) {
+
+        if (searchName == null || searchName.trim().isEmpty()) {
+            System.out.println("Please enter a clothing name.");
+            return;
+        }
+
+        boolean found = false;
+
+        for (int i = 0; i < clothes.size(); i++) {
+
+            ClothingItem item = clothes.get(i);
+
+            if (item.getName().toLowerCase()
+                    .contains(searchName.trim().toLowerCase())) {
+
+                item.displayDetails();
+                System.out.println("----------------------");
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No matching clothing items found.");
+        }
+    }
+
+
     public void updateClothingItem(int id, String name, String size, String color, String season){
         ClothingItem item = findClothingItem(id);
 
